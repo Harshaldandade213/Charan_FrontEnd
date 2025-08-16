@@ -228,19 +228,50 @@ export default function Home() {
 
 			<div className="container">
 				<div className="spacer" />
-				<div className="grid-3">
-					<div className="panel" style={{ padding: 20 }}>
-						<h3 className="section-title">Drag & Drop Uploads</h3>
-						<p className="muted">Bulk upload PDFs, DOCX, and TXT with validation and progress simulation.</p>
+				<div className="features-grid">
+					<div className="feature-card">
+						<div className="feature-icon">🚀</div>
+						<div className="feature-content">
+							<h3 className="feature-title">Next-Gen Capabilities</h3>
+							<p className="feature-description">Step into the future of reading with cutting-edge AI features.</p>
+						</div>
 					</div>
-					<div className="panel" style={{ padding: 20 }}>
-						<h3 className="section-title">AI Podcast Generation</h3>
-						<p className="muted">Two‑speaker scripts, voice selection, status updates, and audio export.</p>
+					<div className="feature-card">
+						<div className="feature-icon">🧠</div>
+						<div className="feature-content">
+							<h3 className="feature-title">Intelligent Insights</h3>
+							<p className="feature-description">Automated research, audience profiling, keyword mapping.</p>
+						</div>
 					</div>
-					<div className="panel" style={{ padding: 20 }}>
-						<h3 className="section-title">Smart Search</h3>
-						<p className="muted">Instantly find relevant content across your document library.</p>
+					<div className="feature-card">
+						<div className="feature-icon">🎙️</div>
+						<div className="feature-content">
+							<h3 className="feature-title">Narration Mode</h3>
+							<p className="feature-description">AI summaries in natural voices.</p>
+						</div>
 					</div>
+					<div className="feature-card">
+						<div className="feature-icon">♿</div>
+						<div className="feature-content">
+							<h3 className="feature-title">Inclusive Access</h3>
+							<p className="feature-description">Dyslexia-friendly fonts, text-to-speech, accessibility tools.</p>
+						</div>
+					</div>
+					<div className="feature-card">
+						<div className="feature-icon">✨</div>
+						<div className="feature-content">
+							<h3 className="feature-title">Smart Emphasis</h3>
+							<p className="feature-description">Automatically highlights the most relevant details.</p>
+						</div>
+					</div>
+					<div className="feature-card">
+						<div className="feature-icon">📊</div>
+						<div className="feature-content">
+							<h3 className="feature-title">Reading Tracker</h3>
+							<p className="feature-description">Predicts reading time, shows progress.</p>
+						</div>
+					</div>
+
 				</div>
 				<div className="spacer" />
 			</div>
