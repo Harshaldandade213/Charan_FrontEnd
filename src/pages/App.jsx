@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import Home from './Home.jsx';
 import Generate from './Generate.jsx';
 import History from './History.jsx';
+import Reader from './Reader.jsx';
 
 export default function App() {
 	const [isScrolled, setIsScrolled] = useState(false);
@@ -51,6 +52,7 @@ export default function App() {
 				
 				<nav className={`nav ${isMobileMenuOpen ? 'active' : ''}`}>
 					<NavLink to="/" end onClick={() => setIsMobileMenuOpen(false)}>Home</NavLink>
+					<NavLink to="/reader" onClick={() => setIsMobileMenuOpen(false)}>Reader</NavLink>
 					<NavLink to="/generate" onClick={() => setIsMobileMenuOpen(false)}>Generate</NavLink>
 					<NavLink to="/history" onClick={() => setIsMobileMenuOpen(false)}>History</NavLink>
 				</nav>
@@ -74,6 +76,7 @@ export default function App() {
 			<main>
 				<Routes>
 					<Route path="/" element={<Home />} />
+					<Route path="/reader" element={<Reader />} />
 					<Route path="/generate" element={<Generate />} />
 					<Route path="/history" element={<History />} />
 				</Routes>
