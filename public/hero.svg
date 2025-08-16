@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="400" viewBox="0 0 1400 400" role="img" aria-label="Abstract gradient hero">
+  <defs>
+    <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FF0000"/>
+      <stop offset="35%" stop-color="#e60000"/>
+      <stop offset="100%" stop-color="#ff7a7a"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="80%" cy="10%" r="80%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1400" height="400" fill="#ffffff"/>
+  <g opacity="0.95">
+    <path fill="url(#g1)" d="M0,270 C200,220 360,340 560,300 C780,256 860,80 1080,140 C1240,180 1320,140 1400,160 L1400,400 L0,400 Z"/>
+    <path fill="url(#g1)" opacity="0.5" d="M0,290 C220,260 380,320 600,280 C800,240 900,120 1110,170 C1270,210 1350,170 1400,190 L1400,400 L0,400 Z"/>
+    <circle cx="1150" cy="80" r="240" fill="url(#glow)"/>
+  </g>
+</svg>
