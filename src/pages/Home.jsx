@@ -1,5 +1,6 @@
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useState, useEffect, useRef } from 'react';
+import { apiService } from '../lib/api';
 
 export default function Home() {
 	const [currentWordIndex, setCurrentWordIndex] = useState(0);
@@ -9,6 +10,14 @@ export default function Home() {
 	const [uploadedFiles, setUploadedFiles] = useState([]);
 	const [activeTab, setActiveTab] = useState('search');
 	const [showResults, setShowResults] = useState(false);
+	const [isUploading, setIsUploading] = useState(false);
+	const [uploadProgress, setUploadProgress] = useState([]);
+	const [persona, setPersona] = useState('');
+	const [jobToBeDone, setJobToBeDone] = useState('');
+	const [showGoButton, setShowGoButton] = useState(false);
+	const [selectedPdf, setSelectedPdf] = useState(null);
+	
+	const navigate = useNavigate();
 	
 	const words = ['engaging', 'natural', 'conversations'];
 	const typeSpeed = 150;
@@ -71,19 +80,77 @@ export default function Home() {
 		}
 	};
 
-	const handleFileUpload = (files) => {
-		const newFiles = Array.from(files).map(file => ({
-			id: Date.now() + Math.random(),
-			name: file.name,
-			size: file.size,
-			type: file.type,
-			uploadedAt: new Date(),
-			status: 'uploaded'
-		}));
+	const handleFileUpload = async (files) => {
+		const pdfFiles = Array.from(files).filter(file => file.type === 'application/pdf');
+		const nonPdfFiles = Array.from(files).filter(file => file.type !== 'application/pdf');
 		
-		setUploadedFiles(prev => [...prev, ...newFiles]);
-		setShowResults(true);
-		setActiveTab('search');
+		if (nonPdfFiles.length > 0) {
+			alert(`Skipped ${nonPdfFiles.length} non-PDF file(s). Only PDF files are supported.`);
+		}
+		
+		if (pdfFiles.length === 0) {
+			alert('Please upload at least one PDF file.');
+			return;
+		}
+		
+		setIsUploading(true);
+		setUploadProgress([]);
+		
+		try {
+			// Initialize progress tracking
+			const initialProgress = pdfFiles.map(file => ({
+				id: Math.random().toString(36).substr(2, 9),
+				name: file.name,
+				progress: 0,
+				status: 'uploading'
+			}));
+			setUploadProgress(initialProgress);
+			
+			// Simple progress simulation
+			for (let i = 0; i < pdfFiles.length; i++) {
+				const file = pdfFiles[i];
+				const progressId = initialProgress[i].id;
+				
+				// Simulate progress for each file
+				for (let progress = 0; progress <= 100; progress += 10) {
+					await new Promise(resolve => setTimeout(resolve, 100));
+					setUploadProgress(prev => 
+						prev.map(item => 
+							item.id === progressId 
+								? { ...item, progress, status: progress >= 100 ? 'completed' : 'uploading' }
+								: item
+						)
+					);
+				}
+			}
+			
+			// Add files to state
+			const newFiles = pdfFiles.map(file => ({
+				id: Date.now() + Math.random(),
+				name: file.name,
+				size: file.size,
+				type: file.type,
+				file: file, // Keep the actual file object
+				uploadedAt: new Date(),
+				status: 'uploaded'
+			}));
+			
+			setUploadedFiles(prev => [...prev, ...newFiles]);
+			setShowResults(true);
+			setActiveTab('search');
+			setShowGoButton(true);
+			
+			// Store the first PDF for the reader
+			if (pdfFiles.length > 0) {
+				setSelectedPdf(pdfFiles[0]);
+			}
+			
+		} catch (error) {
+			console.error('Upload failed:', error);
+			alert('Upload failed. Please try again.');
+		} finally {
+			setIsUploading(false);
+		}
 	};
 
 	const handleUploadClick = () => {
@@ -111,6 +178,26 @@ export default function Home() {
 		return '📄';
 	};
 
+	const handleGoToReader = () => {
+		if (selectedPdf) {
+			// Store PDF data for the reader page
+			localStorage.setItem('uploadedPdfFiles', JSON.stringify(uploadedFiles.map(f => ({
+				name: f.name,
+				size: f.size,
+				type: f.type
+			}))));
+			
+			// Navigate to reader with PDF data
+			navigate('/reader', { 
+				state: { 
+					uploadedFiles: uploadedFiles.map(f => f.file),
+					persona,
+					jobToBeDone
+				}
+			});
+		}
+	};
+
 	return (
 		<>
 			<section className="hero-full">
@@ -135,28 +222,73 @@ export default function Home() {
 						<div>
 							<div 
 								ref={uploadBoxRef}
-								className={`hero-upload-box ${isDragging ? 'dragover' : ''}`}
+								className={`hero-upload-box ${isDragging ? 'dragover' : ''} ${isUploading ? 'uploading' : ''}`}
 								onDragOver={handleDragOver}
 								onDragLeave={handleDragLeave}
 								onDrop={handleDrop}
-								onClick={handleUploadClick}
+								onClick={!isUploading ? handleUploadClick : undefined}
 							>
 								<input
 									ref={fileInputRef}
 									type="file"
 									multiple
-									accept=".pdf,.docx,.txt"
+									accept=".pdf"
 									onChange={handleFileInputChange}
+									disabled={isUploading}
 								/>
-								<div className="upload-icon">
-									<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-										<path d="M12 16L12 8M12 8L15 11M12 8L9 11" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-										<path d="M3 15V16C3 18.8284 3 20.2426 3.87868 21.1213C4.75736 22 6.17157 22 9 22H15C17.8284 22 19.2426 22 20.1213 21.1213C21 20.2426 21 18.8284 21 16V15" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-									</svg>
-								</div>
-								<div className="upload-text">Drag & Drop your files here</div>
-								<div className="upload-subtext">or click to upload</div>
+								
+								{isUploading ? (
+									<div className="upload-progress">
+										<div className="upload-icon">
+											<div className="loading-spinner"></div>
+										</div>
+										<div className="upload-text">Processing PDFs...</div>
+										<div className="upload-subtext">Please wait while we prepare your files</div>
+										
+										{/* Progress bars */}
+										<div className="progress-list">
+											{uploadProgress.map((item) => (
+												<div key={item.id} className="progress-item">
+													<div className="progress-info">
+														<span className="progress-filename">{item.name}</span>
+														<span className="progress-status">{item.status}</span>
+													</div>
+													<div className="progress-bar-container">
+														<div className="progress-bar" style={{ width: `${item.progress}%` }}></div>
+														<span className="progress-percentage">{item.progress}%</span>
+													</div>
+												</div>
+											))}
+										</div>
+									</div>
+								) : (
+									<>
+										<div className="upload-icon">
+											<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+												<path d="M12 16L12 8M12 8L15 11M12 8L9 11" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+												<path d="M3 15V16C3 18.8284 3 20.2426 3.87868 21.1213C4.75736 22 6.17157 22 9 22H15C17.8284 22 19.2426 22 20.1213 21.1213C21 20.2426 21 18.8284 21 16V15" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+											</svg>
+										</div>
+										<div className="upload-text">Drag & Drop your PDFs here</div>
+										<div className="upload-subtext">or click to upload</div>
+									</>
+								)}
 							</div>
+							
+							{/* Go Button */}
+							{showGoButton && !isUploading && (
+								<div className="go-button-container">
+									<button 
+										className="go-btn"
+										onClick={handleGoToReader}
+									>
+										📖 Go to PDF Reader
+									</button>
+									<div className="go-btn-subtext">
+										Ready to process {uploadedFiles.length} PDF file{uploadedFiles.length !== 1 ? 's' : ''}
+									</div>
+								</div>
+							)}
 						</div>
 					</div>
 
