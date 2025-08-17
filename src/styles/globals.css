@@ -1,3 +1,7 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
 :root {
 	--bg: #0D0D0D;
 	--bg-light: #1A1A1A;
@@ -13,6 +17,60 @@
 	--shadow: 0 12px 32px rgba(0,0,0,.3);
 	--shadow-soft: 0 4px 16px rgba(0,0,0,.2);
 	--glow: 0 0 20px rgba(255, 46, 46, 0.3);
+
+	/* Adobe's design system variables */
+	--brand-primary: 220 85% 55%;
+	--brand-secondary: 260 75% 65%;
+	--brand-accent: 200 100% 92%;
+	--background: 0 0% 100%;
+	--background-secondary: 220 15% 97%;
+	--background-tertiary: 220 20% 95%;
+	--foreground: 220 15% 10%;
+	--foreground-secondary: 220 10% 45%;
+	--surface-elevated: 0 0% 100%;
+	--surface-hover: 220 20% 96%;
+	--surface-active: 220 85% 92%;
+	--surface-selected: 220 85% 88%;
+	--pdf-background: 0 0% 98%;
+	--pdf-shadow: 220 13% 0%;
+	--outline-background: 220 13% 99%;
+	--highlight-primary: 45 100% 85%;
+	--highlight-secondary: 200 100% 85%;
+	--highlight-tertiary: 300 100% 85%;
+	--focus-ring: 220 85% 55%;
+	--success: 142 76% 36%;
+	--warning: 38 92% 50%;
+	--error: 0 84% 60%;
+	--text-primary: 220 15% 10%;
+	--text-secondary: 220 10% 45%;
+	--text-tertiary: 220 9% 65%;
+	--text-on-brand: 0 0% 100%;
+	--border-subtle: 220 13% 91%;
+	--border-moderate: 220 13% 85%;
+	--border-strong: 220 13% 75%;
+	--radius: 0.5rem;
+}
+
+/* Dark mode overrides for Adobe components */
+.dark {
+	--background: 220 15% 10%;
+	--background-secondary: 220 15% 15%;
+	--background-tertiary: 220 15% 20%;
+	--foreground: 0 0% 100%;
+	--foreground-secondary: 220 10% 65%;
+	--surface-elevated: 220 15% 15%;
+	--surface-hover: 220 15% 20%;
+	--surface-active: 220 85% 20%;
+	--surface-selected: 220 85% 25%;
+	--pdf-background: 220 15% 5%;
+	--pdf-shadow: 220 13% 0%;
+	--outline-background: 220 15% 10%;
+	--text-primary: 0 0% 100%;
+	--text-secondary: 220 10% 65%;
+	--text-tertiary: 220 9% 45%;
+	--border-subtle: 220 13% 25%;
+	--border-moderate: 220 13% 35%;
+	--border-strong: 220 13% 45%;
 }
 
 * { box-sizing: border-box; }
@@ -98,25 +156,23 @@ img { max-width: 100%; display: block; }
 	transition: transform 0.6s ease;
 }
 
-.brand:hover .brand-mark::before {
+.brand-mark:hover::before {
 	transform: translateX(100%);
 }
 
-.brand:hover .brand-logo {
-	transform: scale(1.05);
-	filter: brightness(1.1);
+.brand-mark:hover .brand-logo {
+	transform: scale(1.1);
 }
 
-.nav { 
-	display: flex; gap: 4px; align-items: center; 
-	position: absolute;
-	left: 50%;
-	transform: translateX(-50%);
+.nav {
+	display: flex; align-items: center; gap: 8px;
 }
 
 .nav a {
-	padding: 10px 16px; border-radius: 12px; 
-	color: var(--text-muted); font-weight: 600; font-size: 15px;
+	padding: 12px 20px;
+	border-radius: 12px;
+	font-weight: 500;
+	font-size: 14px;
 	transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 	position: relative;
 	overflow: hidden;
@@ -126,75 +182,68 @@ img { max-width: 100%; display: block; }
 	content: '';
 	position: absolute;
 	top: 0; left: 0; right: 0; bottom: 0;
-	background: rgba(255, 255, 255, 0.05);
-	transform: scaleX(0);
-	transform-origin: left;
-	transition: transform 0.3s ease;
-}
-
-.nav a:hover::before {
-	transform: scaleX(1);
-}
-
-.nav a:hover { 
-	color: var(--text); 
-	transform: translateY(-1px);
-}
-
-.nav a.active {
-	color: var(--brand);
-	background: rgba(255, 46, 46, 0.1);
-	box-shadow: 
-		inset 0 1px 0 rgba(255, 255, 255, 0.1),
-		0 4px 12px rgba(255, 46, 46, 0.15);
-}
-
-.nav-cta {
-	margin-left: auto;
-}
-
-.nav-cta .primary-btn {
-	padding: 10px 20px;
-	font-size: 14px;
-	font-weight: 700;
-	border-radius: 25px;
-	background: linear-gradient(135deg, var(--brand), var(--brand-700));
-	border: none;
-	color: white;
-	box-shadow: 
-		0 8px 24px rgba(255, 46, 46, 0.25),
-		inset 0 1px 0 rgba(255, 255, 255, 0.2);
-	transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-	position: relative;
-	overflow: hidden;
-}
-
-.nav-cta .primary-btn::before {
-	content: '';
-	position: absolute;
-	top: 0; left: 0; right: 0; bottom: 0;
-	background: linear-gradient(135deg, var(--brand-700), var(--brand));
+	background: linear-gradient(135deg, rgba(255, 46, 46, 0.1), rgba(255, 46, 46, 0.05));
 	opacity: 0;
 	transition: opacity 0.3s ease;
 }
 
-.nav-cta .primary-btn:hover::before {
+.nav a:hover::before {
 	opacity: 1;
 }
 
-.nav-cta .primary-btn:hover {
+.nav a.active {
+	background: linear-gradient(135deg, rgba(255, 46, 46, 0.15), rgba(255, 46, 46, 0.1));
+	color: var(--brand);
+	box-shadow: 
+		0 4px 16px rgba(255, 46, 46, 0.2),
+		inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.nav-cta {
+	display: flex; align-items: center;
+}
+
+.primary-btn {
+	background: linear-gradient(135deg, var(--brand), var(--brand-600));
+	color: white;
+	border: none;
+	padding: 12px 24px;
+	border-radius: 12px;
+	font-weight: 600;
+	font-size: 14px;
+	cursor: pointer;
+	transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+	box-shadow: 
+		0 8px 24px rgba(255, 46, 46, 0.3),
+		inset 0 1px 0 rgba(255, 255, 255, 0.2);
+	position: relative;
+	overflow: hidden;
+}
+
+.primary-btn::before {
+	content: '';
+	position: absolute;
+	top: 0; left: 0; right: 0; bottom: 0;
+	background: linear-gradient(45deg, transparent 30%, rgba(255, 255, 255, 0.2) 50%, transparent 70%);
+	transform: translateX(-100%);
+	transition: transform 0.6s ease;
+}
+
+.primary-btn:hover::before {
+	transform: translateX(100%);
+}
+
+.primary-btn:hover {
 	transform: translateY(-2px);
 	box-shadow: 
-		0 12px 32px rgba(255, 46, 46, 0.35),
+		0 12px 32px rgba(255, 46, 46, 0.4),
 		inset 0 1px 0 rgba(255, 255, 255, 0.3);
 }
 
-.nav-cta .primary-btn span {
-	position: relative;
-	z-index: 1;
+.primary-btn:active {
+	transform: translateY(0);
 }
 
-/* Mobile menu toggle */
 .mobile-menu-toggle {
 	display: none;
 	flex-direction: column;
@@ -202,18 +251,14 @@ img { max-width: 100%; display: block; }
 	cursor: pointer;
 	padding: 8px;
 	border-radius: 8px;
-	transition: background 0.2s ease;
-}
-
-.mobile-menu-toggle:hover {
-	background: rgba(255, 255, 255, 0.05);
+	transition: all 0.3s ease;
 }
 
 .mobile-menu-toggle span {
 	width: 24px;
 	height: 2px;
 	background: var(--text);
-	border-radius: 1px;
+	border-radius: 2px;
 	transition: all 0.3s ease;
 }
 
@@ -229,42 +274,59 @@ img { max-width: 100%; display: block; }
 	transform: rotate(-45deg) translate(6px, -6px);
 }
 
-/* Responsive design */
+main {
+	padding-top: 72px;
+	min-height: calc(100vh - 72px);
+}
+
+.site-footer {
+	background: var(--bg-card);
+	border-top: 1px solid var(--border);
+	padding: 32px 0;
+	margin-top: auto;
+}
+
+.site-footer .inner {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	max-width: 1200px;
+	margin: 0 auto;
+	padding: 0 32px;
+}
+
+.site-footer .muted {
+	color: var(--text-muted);
+	font-size: 14px;
+}
+
+/* Responsive Design */
 @media (max-width: 768px) {
 	.topbar {
-		padding: 0 20px;
-		height: 64px;
+		padding: 0 16px;
 	}
 	
 	.nav {
 		position: fixed;
-		top: 64px;
-		left: 0;
-		right: 0;
+		top: 72px; left: 0; right: 0;
 		background: rgba(13, 13, 13, 0.95);
-		backdrop-filter: blur(25px);
-		-webkit-backdrop-filter: blur(25px);
+		backdrop-filter: blur(25px) saturate(180%);
+		-webkit-backdrop-filter: blur(25px) saturate(180%);
+		border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+		padding: 16px;
 		flex-direction: column;
-		padding: 20px;
 		gap: 8px;
 		transform: translateY(-100%);
 		opacity: 0;
 		visibility: hidden;
-		transition: all 0.3s ease;
-		border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-		box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+		transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+		z-index: 1001;
 	}
 	
 	.nav.active {
 		transform: translateY(0);
 		opacity: 1;
 		visibility: visible;
-	}
-	
-	.nav a {
-		width: 100%;
-		text-align: center;
-		padding: 12px 16px;
 	}
 	
 	.mobile-menu-toggle {
@@ -275,30 +337,23 @@ img { max-width: 100%; display: block; }
 		display: none;
 	}
 	
-	.brand {
-		font-size: 16px;
-	}
-	
-	.brand-mark {
-		width: 28px;
-		height: 28px;
-		padding: 5px;
+	.site-footer .inner {
+		flex-direction: column;
+		gap: 16px;
+		text-align: center;
 	}
 }
 
-@media (max-width: 480px) {
-	.topbar {
-		padding: 0 16px;
-	}
-	
-	.brand {
-		font-size: 15px;
-		gap: 10px;
-	}
+/* Bridge classes for Adobe components */
+.brand-btn {
+	@apply bg-[#FF2E2E] hover:bg-[#e62e2e] text-white;
+	/* Your existing button styles */
 }
 
-/* Account for fixed nav */
-main { padding-top: 88px; }
+.reader-container {
+	@apply min-h-screen bg-gradient-to-br from-[#0D0D0D] to-[#1A1A1A];
+	/* Your existing gradient background */
+}
 
 /* Hero - split two-column layout */
 .hero-full {
